@@ -52,7 +52,7 @@ class WidgetPickerSheetVM(
                             stringNormalizer.normalize(it.label),
                             it.type
                         )
-                    ).score >= 0.8f
+                    ).score >= 0.5f
                 }
             }
         }.shareIn(viewModelScope, SharingStarted.WhileSubscribed(100))
@@ -86,7 +86,7 @@ class WidgetPickerSheetVM(
                             widgetNormalizedLabel,
                             normalizedAppLabel,
                         )
-                    ).score >= 0.8f
+                    ).score >= 0.5f
                 }
             }
         }

@@ -218,6 +218,6 @@ internal class OsmLocationProvider(
                 localizedQuery,
                 primaryFields = listOf(string)
             )
-            if (score.score > 0.8f) tags else persistentListOf()
+            if (score.score > 0.5f) tags else persistentListOf()
         }
 }

@@ -1,7 +1,5 @@
 package de.mm20.launcher2.search
 
-import com.aallam.similarity.JaroWinkler
-
 @JvmInline
 value class ResultScore private constructor(private val packed: Long) : Comparable<ResultScore> {
     constructor(
@@ -35,7 +33,7 @@ value class ResultScore private constructor(private val packed: Long) : Comparab
         get() = (packed and (1L shl 34)) != 0L
 
     /**
-     * The Jaro-Winkler similarity between the query and the result.
+     * The fuzzy match similarity between the query and the result.
      */
     val similarity: Float
         get() = Float.fromBits((packed and 0xffffffffL).toInt())
@@ -57,9 +55,8 @@ value class ResultScore private constructor(private val packed: Long) : Comparab
             primaryFields: Iterable<String> = emptyList(),
             secondaryFields: Iterable<String> = emptyList(),
         ): ResultScore {
-            val jaroWinkler = JaroWinkler()
             val bestPrimaryScore = primaryFields.maxOfOrNull { term ->
-                val sim = jaroWinkler.similarity(query, term).toFloat()
+                val sim = FuzzyScore.score(query, term)
                 ResultScore(
                     isPrefix = term.startsWith(query),
                     isSubstring = query in term,
@@ -68,7 +65,7 @@ value class ResultScore private constructor(private val packed: Long) : Comparab
                 )
             } ?: Zero
             val bestSecondaryScore = secondaryFields.maxOfOrNull { term ->
-                val sim = jaroWinkler.similarity(query, term).toFloat()
+                val sim = FuzzyScore.score(query, term)
                 ResultScore(
                     isPrefix = term.startsWith(query),
                     isSubstring = query in term,

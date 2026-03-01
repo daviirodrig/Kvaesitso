@@ -262,7 +262,7 @@ internal class AppRepositoryImpl(
                                 }
                             ),
                         )
-                        if (score.score < 0.8f) return@mapNotNull null
+                        if (score.score < 0.5f) return@mapNotNull null
                         app.copy(
                             score = score
                         )

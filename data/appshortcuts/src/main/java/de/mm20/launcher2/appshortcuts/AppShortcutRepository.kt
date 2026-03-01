@@ -157,7 +157,7 @@ internal class AppShortcutRepositoryImpl(
                                         ?.let { stringNormalizer.normalize(it) },
                                 )
                             )
-                            if (score.score < 0.8f) return@mapNotNull null
+                            if (score.score < 0.5f) return@mapNotNull null
                             LauncherShortcut(
                                 context,
                                 it,
