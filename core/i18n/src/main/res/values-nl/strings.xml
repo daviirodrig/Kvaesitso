@@ -309,7 +309,7 @@
     <string name="preference_screen_weatherwidget">Weer</string>
     <string name="preference_clockwidget_music_part_summary">Bedieningselementen voor media tonen als er media wordt afgespeeld</string>
     <string name="preference_clockwidget_battery_part">Batterij</string>
-    <string name="preference_clockwidget_battery_part_summary">Batterijniveau tonen wanneer het niveau laag is of de batterij aan het opladen is</string>
+    <string name="preference_clockwidget_battery_part_summary">Batterijniveau tonen</string>
     <string name="preference_clockwidget_alarm_part">Alarmen</string>
     <string name="preference_crash_reporter">Crashrapportage</string>
     <string name="preference_crash_reporter_summary">Fout- en crashrapporten</string>
@@ -876,7 +876,7 @@
     <string name="preference_measurement_system_metric">Metrisch</string>
     <string name="preference_measurement_system_uk">Verenigd Koninkrijk</string>
     <string name="preference_measurement_system_us">Verenigde Staten</string>
-    <string name="preference_transliteration_disabled">Uitgeschakeld</string>
+    <string name="preference_value_disabled">Uitgeschakeld</string>
     <string name="preference_transliteration">Voorkeurstransliteratie</string>
     <string name="preference_transliteration_auto">Automatisch</string>
     <string name="select_tag">Label selecteren</string>
@@ -917,4 +917,12 @@
     <string name="preference_widget_screen_count">Aantal widgetschermen</string>
     <string name="preference_widget_screen_count_info">Pas op: Het aantal verminderen zal automatisch de gebaren resetten die toegewezen zijn aan uitgeschakelde schermen.</string>
     <string name="gesture_action_widgets_indexed">Widgets %1$d</string>
+    <string name="preference_calendar_system">Kalendersysteem</string>
+    <string name="preference_calendar_system_primary">Voorkeurskalender</string>
+    <string name="preference_calendar_system_secondary">Bijkomende kalender</string>
+    <string name="preference_category_donate">Ondersteun de ontwikkeling</string>
+    <string name="preference_clockwidget_battery_part_always_show">Altijd tonen</string>
+    <string name="preference_clockwidget_battery_part_show">Tonen bij opladen of laag niveau</string>
+    <string name="preference_clockwidget_battery_part_hide">Uit</string>
+    <string name="uv_index">UV-index %1$d</string>
 </resources>
