@@ -24,7 +24,15 @@ enum class VisibilityLevel(val value: Int) {
      * - items are not shown in app drawer or calendar widget
      * - items are not shown in frequently used section
      */
-    Hidden(2);
+    Hidden(2),
+
+    /**
+     * Vault visibility:
+     * - items are completely invisible in all normal contexts
+     * - items are only revealed when the exact vault passphrase is typed in the search bar
+     * - items are not revealed by the "show hidden items" button
+     */
+    Vault(3);
 
     companion object {
         internal fun fromInt(value: Int) = entries.firstOrNull() { it.value == value } ?: Default

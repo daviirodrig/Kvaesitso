@@ -2,7 +2,9 @@ package de.mm20.launcher2.preferences.ui
 
 import de.mm20.launcher2.preferences.LauncherDataStore
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.security.MessageDigest
 
 class SearchUiSettings internal constructor(
     private val launcherDataStore: LauncherDataStore,
@@ -68,6 +70,27 @@ class SearchUiSettings internal constructor(
         launcherDataStore.update {
             it.copy(separateWorkProfile = separateWorkProfile)
         }
+    }
+
+    val vaultPassphraseHash
+        get() = launcherDataStore.data.map { it.vaultPassphraseHash }.distinctUntilChanged()
+
+    fun setVaultPassphrase(passphrase: String?) {
+        val hash = passphrase?.let { hashPassphrase(it) }
+        launcherDataStore.update {
+            it.copy(vaultPassphraseHash = hash)
+        }
+    }
+
+    suspend fun checkVaultPassphrase(query: String): Boolean {
+        val storedHash = launcherDataStore.data.first().vaultPassphraseHash ?: return false
+        return hashPassphrase(query) == storedHash
+    }
+
+    private fun hashPassphrase(passphrase: String): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        val hashBytes = digest.digest(passphrase.toByteArray(Charsets.UTF_8))
+        return hashBytes.joinToString("") { "%02x".format(it) }
     }
 
 }

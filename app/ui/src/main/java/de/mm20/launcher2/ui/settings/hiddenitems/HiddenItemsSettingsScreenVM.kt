@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -37,6 +38,7 @@ class HiddenItemsSettingsScreenVM : ViewModel(), KoinComponent {
     val hiddenItems: StateFlow<List<SavableSearchable>> = flow {
         val hidden =
             searchableRepository.get(
+                minVisibility = VisibilityLevel.Vault,
                 maxVisibility = VisibilityLevel.SearchOnly,
             ).first().filter { it !is Application }.sorted()
         emit(hidden)
@@ -47,6 +49,7 @@ class HiddenItemsSettingsScreenVM : ViewModel(), KoinComponent {
     }
 
     fun setVisibility(searchable: SavableSearchable, visibilityLevel: VisibilityLevel) {
+        if (visibilityLevel == VisibilityLevel.Vault && !_vaultPassphraseSet()) return
         searchableRepository.upsert(searchable, visibilityLevel)
     }
 
@@ -71,5 +74,28 @@ class HiddenItemsSettingsScreenVM : ViewModel(), KoinComponent {
 
     fun setHiddenItemsButton(hidden: Boolean) {
         searchUiSettings.setHiddenItemsButton(hidden)
+    }
+
+    val vaultPassphraseSet: StateFlow<Boolean> = searchUiSettings.vaultPassphraseHash
+        .map { it != null }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
+
+    private fun _vaultPassphraseSet(): Boolean = vaultPassphraseSet.value
+
+    fun setVaultPassphrase(passphrase: String) {
+        searchUiSettings.setVaultPassphrase(passphrase)
+    }
+
+    fun clearVaultPassphrase() {
+        viewModelScope.launch {
+            val vaultItems = searchableRepository.get(
+                minVisibility = VisibilityLevel.Vault,
+                maxVisibility = VisibilityLevel.Vault,
+            ).first()
+            for (item in vaultItems) {
+                searchableRepository.upsert(item, VisibilityLevel.Hidden)
+            }
+            searchUiSettings.setVaultPassphrase(null)
+        }
     }
 }

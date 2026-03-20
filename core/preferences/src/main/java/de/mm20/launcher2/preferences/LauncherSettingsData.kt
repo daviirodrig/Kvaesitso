@@ -124,6 +124,8 @@ data class LauncherSettingsData internal constructor(
 
     val hiddenItemsShowButton: Boolean = false,
 
+    val vaultPassphraseHash: String? = null,
+
     val iconsShape: IconShape = IconShape.PlatformDefault,
     val iconsAdaptify: Boolean = false,
     val iconsThemed: Boolean = false,

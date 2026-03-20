@@ -168,6 +168,7 @@ fun CustomizeSearchableSheet(
 
                         VisibilityLevel.SearchOnly -> stringResource(R.string.item_visibility_search_only)
                         VisibilityLevel.Hidden -> stringResource(R.string.item_visibility_hidden)
+                        VisibilityLevel.Vault -> stringResource(R.string.item_visibility_vault)
                     },
                     label = {
                         Text(stringResource(R.string.customize_item_visibility))
@@ -183,6 +184,7 @@ fun CustomizeSearchableSheet(
                                     VisibilityLevel.Default -> R.drawable.visibility_24px_filled
                                     VisibilityLevel.SearchOnly -> R.drawable.visibility_24px
                                     VisibilityLevel.Hidden -> R.drawable.visibility_off_24px
+                                    VisibilityLevel.Vault -> R.drawable.lock_24px
                                 }
                             ),
                             null

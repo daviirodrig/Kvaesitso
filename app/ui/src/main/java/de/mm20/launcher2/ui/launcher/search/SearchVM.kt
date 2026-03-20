@@ -214,13 +214,17 @@ class SearchVM : ViewModel(), KoinComponent {
 
         searchJob = viewModelScope.launch {
             if (query.isEmpty()) {
+                val vaultKeys = searchableRepository.getKeys(
+                    minVisibility = VisibilityLevel.Vault,
+                    maxVisibility = VisibilityLevel.Vault,
+                )
                 val hiddenItemKeys = if (!filters.hiddenItems) {
                     searchableRepository.getKeys(
                         maxVisibility = VisibilityLevel.SearchOnly,
                         includeTypes = listOf("app"),
-                    )
+                    ).combine(vaultKeys) { hidden, vault -> hidden + vault }
                 } else {
-                    flowOf(emptyList())
+                    vaultKeys
                 }
                 val allApps = searchService.getAllApps()
 
@@ -259,9 +263,25 @@ class SearchVM : ViewModel(), KoinComponent {
                     }
 
             } else {
+                val vaultKeys = searchableRepository.getKeys(
+                    minVisibility = VisibilityLevel.Vault,
+                    maxVisibility = VisibilityLevel.Vault,
+                )
                 val hiddenItemKeys = if (!filters.hiddenItems) searchableRepository.getKeys(
                     maxVisibility = VisibilityLevel.Hidden,
-                ) else flowOf(emptyList())
+                ).combine(vaultKeys) { hidden, vault -> hidden + vault }
+                else vaultKeys
+
+                val isVaultQuery = searchUiSettings.checkVaultPassphrase(query)
+                val vaultItems = if (isVaultQuery) {
+                    searchableRepository.get(
+                        minVisibility = VisibilityLevel.Vault,
+                        maxVisibility = VisibilityLevel.Vault,
+                    ).first()
+                } else {
+                    emptyList()
+                }
+
                 searchService.search(
                     query,
                     filters = filters,
@@ -275,10 +295,14 @@ class SearchVM : ViewModel(), KoinComponent {
                         workAppResults.clear()
                         privateSpaceAppResults.clear()
 
+                        val vaultApps = vaultItems.filterIsInstance<Application>()
+                        val vaultCalendars = vaultItems.filterIsInstance<CalendarEvent>()
+
                         appResults.updateItems(
-                            results.apps
+                            (results.apps
                             ?.filterNot { hiddenKeys.contains(it.key) }
                             ?.applyRanking(query)
+                            ?: emptyList()) + vaultApps
                         )
                         appShortcutResults.updateItems(
                             results.shortcuts
@@ -296,8 +320,9 @@ class SearchVM : ViewModel(), KoinComponent {
                                 ?.applyRanking(query)
                         )
                         calendarResults.updateItems(
-                            results.calendars?.filterNot { hiddenKeys.contains(it.key) }
+                            (results.calendars?.filterNot { hiddenKeys.contains(it.key) }
                                 ?.applyRanking(query)
+                                ?: emptyList()) + vaultCalendars
                         )
                         locationResults.updateItems(
                             results.locations?.filterNot { hiddenKeys.contains(it.key) }

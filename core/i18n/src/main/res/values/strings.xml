@@ -1023,6 +1023,7 @@
     <string name="item_visibility_calendar_default">Calendar widget &amp; search results</string>
     <string name="item_visibility_search_only">Search results</string>
     <string name="item_visibility_hidden">Never</string>
+    <string name="item_visibility_vault">Vault (passphrase only)</string>
     <string name="contact_info_home">Home</string>
     <string name="contact_info_mobile">Mobile</string>
     <string name="contact_info_work">Work</string>
@@ -1113,5 +1114,14 @@
     <string name="typo_preview_medium1">Hamburg</string>
     <string name="typo_preview_medium2">Preview</string>
     <string name="typo_preview_long">The quick brown fox\njumps over 1234790</string>
+    <string name="preference_vault_section">Vault</string>
+    <string name="preference_vault_passphrase_summary">Hide apps behind a secret passphrase. Type the exact passphrase in the search bar to reveal vault items.</string>
+    <string name="preference_vault_set_passphrase">Set passphrase</string>
+    <string name="preference_vault_change_passphrase">Change passphrase</string>
+    <string name="preference_vault_clear_passphrase">Clear passphrase</string>
+    <string name="preference_vault_passphrase_hint">Passphrase</string>
+    <string name="preference_vault_passphrase_confirm_hint">Confirm passphrase</string>
+    <string name="preference_vault_passphrase_mismatch">Passphrases do not match</string>
+    <string name="preference_vault_clear_passphrase_summary">Clearing the passphrase will move all vault items to hidden visibility</string>
     <string name="preference_category_donate">Support the development</string>
 </resources>
